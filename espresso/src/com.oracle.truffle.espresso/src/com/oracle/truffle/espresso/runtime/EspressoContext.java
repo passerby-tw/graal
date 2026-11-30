@@ -962,6 +962,9 @@ public final class EspressoContext implements RuntimeAccess<Klass, Method, Field
             }
             disposeCalled = true;
         }
+        if (bootClasspath != null) {
+            bootClasspath.closeJavaJImageReaders();
+        }
     }
 
     public void cleanupNativeEnv() {

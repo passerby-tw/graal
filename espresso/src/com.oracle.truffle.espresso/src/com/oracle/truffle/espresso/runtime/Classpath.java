@@ -215,6 +215,14 @@ public final class Classpath {
 
     }
 
+    void closeJavaJImageReaders() {
+        for (ClasspathEntry entry : entries) {
+            if (entry instanceof Modules modules && modules.helper instanceof JavaJImageHelper helper) {
+                helper.close();
+            }
+        }
+    }
+
     /**
      * Gets the ordered entries from which this classpath is composed.
      *
